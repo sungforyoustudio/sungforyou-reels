@@ -47,8 +47,8 @@ function chorusView(tv,A,c){if(A<=0.01)return;ctx.save();ctx.globalAlpha*=A;
  flowRow(tv,1,-150,0.88,'mRNA',[WT(c+1,0),WT(c+1,2),WT(c+1,4)],[WT(c+1,1),WT(c+1,3)],[WT(c,0),WT(c,2)]);
  const t3=WT(c+2,0),tc=WT(c+2,3),ta=WT(c+2,5);
  ['A','U','G'].forEach((b,i)=>tile(-190+i*44,20,b,ph(tv,t3+i*0.12,t3+i*0.12+0.3),tv>=tc?0.6:0,40));
- if(tv>=tc){const a=ph(tv,tc,tc+0.3);ctx.save();ctx.globalAlpha*=a;ctx.strokeStyle=GD;ctx.lineWidth=4;rr(-222,-12,132,64,14);ctx.stroke();text('1 codon',-146,-38,22,900,GD,'center',4);ctx.restore();}
- arrow(-70,20,30,20,WH,ph(tv,tc+0.2,tc+0.5),5);
+ if(tv>=tc){const a=ph(tv,tc,tc+0.3);ctx.save();ctx.globalAlpha*=a;ctx.strokeStyle=GD;ctx.lineWidth=4;rr(-222,-12,152,64,14);ctx.stroke();text('1 codon',-146,-38,22,900,GD,'center',4);ctx.restore();}
+ arrow(-54,20,34,20,WH,ph(tv,tc+0.2,tc+0.5),5);
  if(tv>=ta){const p=popS(tv,ta);ctx.save();ctx.globalAlpha*=ph(tv,ta,ta+0.3);ctx.translate(90,20);ctx.scale(p,p);ctx.fillStyle=GR;ctx.shadowColor=GR;ctx.shadowBlur=20;ctx.beginPath();ctx.arc(0,0,34,0,7);ctx.fill();ctx.shadowBlur=0;text('Met',0,1,22,900,'#06141A');ctx.restore();ctx.save();ctx.globalAlpha*=ph(tv,ta,ta+0.3);text('1 amino acid',138,20,22,900,GR,'left',4);ctx.restore();}
  const r=c+3;[['READ',BL],['BUILD',GR],['FOLD',PU]].forEach(([s,col],i)=>{const t=WT(r,i*2);if(tv<t)return;const p=popS(tv,t);ctx.save();ctx.translate(-200+i*200,175);ctx.scale(p,p);chip(0,0,s,col,ph(tv,t,t+0.25),150,54,30);ctx.restore();});
  ctx.restore();}
@@ -91,9 +91,9 @@ function stripView(tv,A){if(A<=0.01)return;ctx.save();ctx.globalAlpha*=A;
  for(let i=0;i<15;i++){const c=Math.floor(i/3);let g=0;
   if(tv<LS(16)){if(Math.abs(c-rc)<0.5)g=0.55;}
   else{if(c===0&&tv>=LS(16)&&tv<LS(17))g=0.6+0.4*Math.sin(tv*8);if(c===4&&tv>=tStop)g=0.6+0.4*Math.sin(tv*8);}
-  tile(CX0+i*SP,S,STR[i],1,g,32,c===4&&tv>=tStop?RD:(c===0&&tv>=LS(16)&&tv<LS(17)?GR:null));}
+  tile(CX0+i*SP,S,STR[i],1,g,30,c===4&&tv>=tStop?RD:(c===0&&tv>=LS(16)&&tv<LS(17)?GR:null));}
  ctx.save();ctx.globalAlpha*=ra*0.75;ctx.fillStyle='rgba(169,196,203,.30)';ctx.strokeStyle=GY;ctx.lineWidth=4;ctx.beginPath();ctx.ellipse(rx+18,S+62+sp,100,36,0,0,7);ctx.fill();ctx.stroke();ctx.restore();
- if(tv<LS(16)){ctx.save();ctx.globalAlpha*=ph(tv,LS(14),LS(14)+0.4);const x=L(cx(0),cx(4),rc/4);ctx.strokeStyle=GD;ctx.lineWidth=4;rr(x-SP*1.5-4,S-22,SP*3+8,44,10);ctx.stroke();text('codon',x,S+108,22,900,GD,'center',4);ctx.restore();
+ if(tv<LS(16)){ctx.save();ctx.globalAlpha*=ph(tv,LS(14),LS(14)+0.4);const x=L(cx(0),cx(4),rc/4);ctx.strokeStyle=GD;ctx.lineWidth=3;rr(x-54,S-22,108,44,9);ctx.stroke();text('codon',x,S+108,22,900,GD,'center',4);ctx.restore();
   ctx.save();ctx.globalAlpha*=win(tv,LS(14),LS(15),0.4);text('ribosome',rx+18,S-165,24,900,GY,'center',4);ctx.restore();}
  if(tv>=LS(16)&&tv<LS(17)+0.4){ctx.save();ctx.globalAlpha*=win(tv,LS(16),LS(17)+0.4,0.3);chip(0,-200,'START codon: AUG',GR,1,0,44,24);if(tv>=WT(16,5))chip(0,180,'AUG = Met (methionine)',GR,ph(tv,WT(16,5),WT(16,5)+0.3),0,44,24);ctx.restore();}
  // tRNAs: arrive times

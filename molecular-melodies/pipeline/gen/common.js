@@ -17,11 +17,11 @@ function tracker(tv){const act=stageNow(tv);
   ctx.save();ctx.translate(x,y);const sc=on?1.1:1;ctx.scale(sc,sc);ctx.globalAlpha=on?1:0.38;if(on){ctx.shadowColor=col;ctx.shadowBlur=26;}
   ctx.fillStyle=on?col:'#1B4750';ctx.beginPath();ctx.arc(0,0,42,0,7);ctx.fill();ctx.shadowBlur=0;text(STG[i][0],0,3,46,900,on?'#06141A':'#7DD3FC');ctx.restore();
   ctx.save();ctx.globalAlpha=on?1:0.45;if(LAND)text(STG[i][1],x+64,y+2,28,800,on?col:'#7DD3FC','left',4);else text(STG[i][1],x,y+66,21,800,on?col:'#7DD3FC','center',4);ctx.restore();}}
-function titleBlock(tv){const[t,sub,col]=info(tv);if(tv<2.6){text(HOOK[0],X0,340,54,900,HOOK[3],'left',8);text(HOOK[1],X0,410,HOOK[1].length>12?48:64,900,GD,'left',8);text(HOOK[2],X0,470,32,800,WH,'left',5);return;}
- text(t,X0,360,t.length>12?46:56,900,col,'left',8);sub.forEach((s,i)=>text(s,X0,425+i*44,32,800,WH,'left',5));}
+function titleBlock(tv){const[t,sub,col]=info(tv);if(tv<2.6){const MW0=W/2-345-X0-24;ftext(HOOK[0],X0,340,54,900,HOOK[3],'left',8,MW0);ftext(HOOK[1],X0,410,HOOK[1].length>12?48:64,900,GD,'left',8,MW0);ftext(HOOK[2],X0,470,32,800,WH,'left',5,MW0);return;}
+ const MW=W/2-345-X0-24;ftext(t,X0,360,t.length>12?46:56,900,col,'left',8,MW);sub.forEach((s,i)=>ftext(s,X0,425+i*44,32,800,WH,'left',5,MW));}
 function titlePortrait(tv){const[t,sub,col]=info(tv);
  if(tv<2.6){text(HOOK[0],W/2,415,54,900,HOOK[3],'center',8);text(HOOK[1],W/2,478,62,900,GD,'center',8);text(HOOK[2],W/2,528,32,800,WH,'center',5);return;}
- text(t,W/2,442,t.length>13?56:64,900,col,'center',8);const s=sub.join(' ');text(s,W/2,494,s.length>34?27:30,800,WH,'center',5);}
+ ftext(t,W/2,442,t.length>13?56:64,900,col,'center',8,W-80);const s=sub.join(' ');ftext(s,W/2,494,s.length>34?27:30,800,WH,'center',5,W-80);}
 function endCard(t){const tsong=CFG.T-CFG.END;const d=t-tsong;const k=ease(d/0.5);const cx=W/2;const pulse=1+0.05*Math.sin(d*6);
  const Y=LAND?{logo:60,ls:170,title:285,tag:350,btn:480,bh:110,sub:575,q:665,q2:728,nx:812,fs:[76,36,50,40,50,34,32]}:{logo:430,ls:220,title:715,tag:785,btn:930,bh:124,sub:1050,q:1135,q2:1195,nx:1265,fs:[66,36,46,40,40,34,32]};
  ctx.save();ctx.globalAlpha=k;
@@ -44,3 +44,6 @@ function draw(t){ctx.clearRect(0,0,W,H);bg();const tsong=CFG.T-CFG.END;
  ctx.save();ctx.translate(CX,CY);ctx.scale(SC,SC);scene(tv);ctx.restore();
  lyric(tv);ctx.restore();}
 window.draw=draw;
+// fitted text: shrinks the font until the string fits maxW
+function ftext(s,x,y,size,weight,col,align,stroke,maxW){ctx.save();ctx.font=`${weight} ${size}px Montserrat`;let fs=size;const w=ctx.measureText(s).width;if(maxW&&w>maxW)fs=Math.max(10,Math.floor(size*maxW/w));ctx.restore();text(s,x,y,fs,weight,col,align,stroke);}
+function strike(x,y,w,a=1,col=RD){if(a<=0.01)return;ctx.save();ctx.globalAlpha*=a;ctx.strokeStyle=col;ctx.lineWidth=5;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(x-w/2,y);ctx.lineTo(x-w/2+w*a,y);ctx.stroke();ctx.restore();}
