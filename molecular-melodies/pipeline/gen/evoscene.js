@@ -32,9 +32,9 @@ function popCols(nBrown){const cols=new Array(15).fill(BGN);for(let i=0;i<nBrown
 // ---- intro ----
 function introView(tv,A){if(A<=0.01)return;ctx.save();ctx.globalAlpha*=A;
  if(tv<2.6){const h=1-ph(tv,2.3,2.6);ctx.save();ctx.globalAlpha*=h;beetle(-170,-10,BGN,ph(tv,0.1,0.4),2.2);cross(-170,-10,55,ph(tv,0.7,1.0));const cols=popCols(6);for(let i=0;i<9;i++)beetle(70+(i%3)*70,-80+Math.floor(i/3)*70,cols[i],ph(tv,1.2+i*0.05,1.5+i*0.05),1.1);tick(240,-140,18,ph(tv,1.8,2.1));ctx.restore();ctx.restore();return;}
- person(-150,-10,'#2C5560',ph(tv,2.6,3.0));person(150,-10,'#2C5560',ph(tv,2.8,3.2));
- ctx.save();ctx.globalAlpha*=ph(tv,2.6,3.0);text('Darwin',-150,95,28,900,TL,'center',5);ctx.restore();
- ctx.save();ctx.globalAlpha*=ph(tv,2.8,3.2);text('Wallace',150,95,28,900,TL,'center',5);ctx.restore();
+ icard(-150,-10,230,170,TL,ph(tv,2.6,3.0));ship(-150,-14,0.95,ph(tv,2.6,3.0),tv);icard(150,-10,230,170,TL,ph(tv,2.8,3.2));butterfly(150,-14,0.95,ph(tv,2.8,3.2),tv);ctx.save();ctx.globalAlpha*=ph(tv,2.9,3.3);text('HMS Beagle voyage',-150,58,17,800,GY,'center',3);text('Malay Archipelago',150,58,17,800,GY,'center',3);ctx.restore();
+ ctx.save();ctx.globalAlpha*=ph(tv,2.6,3.0);text('Darwin',-150,108,28,900,TL,'center',5);ctx.restore();
+ ctx.save();ctx.globalAlpha*=ph(tv,2.8,3.2);text('Wallace',150,108,28,900,TL,'center',5);ctx.restore();
  if(tv>=WT(0,6)){const p=popS(tv,WT(0,6));ctx.save();ctx.globalAlpha*=ph(tv,WT(0,6),WT(0,6)+0.3);ctx.translate(0,-150);ctx.scale(p,p);chip(0,0,'one big idea',GD,1,0,46,24);ctx.restore();}
  if(tv>=LS(1)){ctx.save();ctx.globalAlpha*=ph(tv,LS(1),LS(1)+0.3);chip(0,160,'1858: papers presented',GY,1,0,42,22);ctx.restore();}
  if(tv>=WT(1,3)){ctx.save();ctx.globalAlpha*=ph(tv,WT(1,3),WT(1,3)+0.3);chip(0,212,'1859: On the Origin of Species',GY,1,0,42,22);ctx.restore();}

@@ -47,3 +47,22 @@ window.draw=draw;
 // fitted text: shrinks the font until the string fits maxW
 function ftext(s,x,y,size,weight,col,align,stroke,maxW){ctx.save();ctx.font=`${weight} ${size}px Montserrat`;let fs=size;const w=ctx.measureText(s).width;if(maxW&&w>maxW)fs=Math.max(10,Math.floor(size*maxW/w));ctx.restore();text(s,x,y,fs,weight,col,align,stroke);}
 function strike(x,y,w,a=1,col=RD){if(a<=0.01)return;ctx.save();ctx.globalAlpha*=a;ctx.strokeStyle=col;ctx.lineWidth=5;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(x-w/2,y);ctx.lineTo(x-w/2+w*a,y);ctx.stroke();ctx.restore();}
+// ---- illustrated stand-ins for historical figures (no faces) ----
+function icard(x,y,w,h,col,a=1){if(a<=0.01)return;ctx.save();ctx.globalAlpha*=a;ctx.fillStyle='rgba(6,20,26,.85)';ctx.strokeStyle=col;ctx.lineWidth=3;ctx.shadowColor=col;ctx.shadowBlur=14;rr(x-w/2,y-h/2,w,h,20);ctx.fill();ctx.stroke();ctx.restore();}
+function ship(x,y,s=1,a=1,t=0){if(a<=0.01)return;ctx.save();ctx.globalAlpha*=a;ctx.translate(x,y+Math.sin(t*2)*3);ctx.scale(s,s);
+ ctx.strokeStyle='#7DD3FC';ctx.lineWidth=3;for(let k=0;k<2;k++){ctx.beginPath();for(let i=-70;i<=70;i+=4){const yy=34+k*10+Math.sin(i*0.12+t*3+k)*3;i===-70?ctx.moveTo(i,yy):ctx.lineTo(i,yy);}ctx.stroke();}
+ ctx.fillStyle='#8B5E3C';ctx.beginPath();ctx.moveTo(-60,10);ctx.lineTo(60,10);ctx.lineTo(44,32);ctx.lineTo(-48,32);ctx.closePath();ctx.fill();
+ ctx.strokeStyle='#D6C3A5';ctx.lineWidth=4;[-22,18].forEach(m=>{ctx.beginPath();ctx.moveTo(m,10);ctx.lineTo(m,-58);ctx.stroke();});
+ ctx.fillStyle='#EFFFFA';[[-22,-54,30,26],[-22,-24,36,28],[18,-54,30,26],[18,-24,36,28]].forEach(([mx,yy,w,h])=>{ctx.beginPath();ctx.moveTo(mx-w/2,yy);ctx.quadraticCurveTo(mx,yy+6,mx+w/2,yy);ctx.lineTo(mx+w/2-3,yy+h);ctx.quadraticCurveTo(mx,yy+h-6,mx-w/2+3,yy+h);ctx.closePath();ctx.fill();});
+ ctx.fillStyle='#F87171';ctx.beginPath();ctx.moveTo(18,-60);ctx.lineTo(36,-66);ctx.lineTo(18,-72);ctx.fill();ctx.restore();}
+function butterfly(x,y,s=1,a=1,t=0){if(a<=0.01)return;ctx.save();ctx.globalAlpha*=a;ctx.translate(x,y);ctx.scale(s,s);const f=0.75+0.25*Math.cos(t*6);
+ [[-1,'#2DD4BF','#F5C84B'],[1,'#2DD4BF','#F5C84B']].forEach(([d,c1,c2])=>{ctx.save();ctx.scale(d*f,1);ctx.fillStyle=c1;ctx.beginPath();ctx.ellipse(30,-20,32,26,-0.5,0,7);ctx.fill();ctx.fillStyle=c2;ctx.beginPath();ctx.ellipse(24,22,20,18,0.5,0,7);ctx.fill();ctx.fillStyle='#06141A';ctx.beginPath();ctx.arc(34,-22,7,0,7);ctx.fill();ctx.restore();});
+ ctx.fillStyle='#22201C';ctx.beginPath();ctx.ellipse(0,0,6,30,0,0,7);ctx.fill();ctx.strokeStyle='#22201C';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(-2,-28);ctx.quadraticCurveTo(-10,-46,-18,-50);ctx.moveTo(2,-28);ctx.quadraticCurveTo(10,-46,18,-50);ctx.stroke();ctx.restore();}
+function appleTree(x,y,s=1,a=1,t=0,fall=0){if(a<=0.01)return;ctx.save();ctx.globalAlpha*=a;ctx.translate(x,y);ctx.scale(s,s);
+ ctx.fillStyle='#7A5A3A';rr(-12,-10,24,90,6);ctx.fill();ctx.fillStyle='#2BB673';[[0,-60,58],[-42,-30,40],[42,-30,40],[0,-20,46]].forEach(([cx,cy,r])=>{ctx.beginPath();ctx.arc(cx,cy,r,0,7);ctx.fill();});
+ ctx.fillStyle='#F87171';[[-30,-50],[26,-66],[-8,-30]].forEach(([ax,ay])=>{ctx.beginPath();ctx.arc(ax,ay,9,0,7);ctx.fill();});
+ const fy=L(-20,70,fall);ctx.fillStyle='#F87171';ctx.beginPath();ctx.arc(38,fy,10,0,7);ctx.fill();ctx.fillStyle='#2BB673';ctx.fillRect(37,fy-16,3,7);
+ if(fall>0.05&&fall<0.98){ctx.strokeStyle='rgba(239,255,250,.6)';ctx.lineWidth=2;ctx.setLineDash([4,5]);ctx.beginPath();ctx.moveTo(38,-20);ctx.lineTo(38,fy-14);ctx.stroke();ctx.setLineDash([]);}
+ ctx.strokeStyle='#5B7F87';ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(-70,82);ctx.lineTo(70,82);ctx.stroke();ctx.restore();}
+function book(x,y,title,sub,s=1,a=1){if(a<=0.01)return;ctx.save();ctx.globalAlpha*=a;ctx.translate(x,y);ctx.scale(s,s);ctx.fillStyle='#8B2E2E';rr(-56,-74,112,148,8);ctx.fill();ctx.fillStyle='#5E1E1E';ctx.fillRect(-56,-74,14,148);
+ ctx.strokeStyle='#F5C84B';ctx.lineWidth=2;ctx.strokeRect(-36,-62,84,124);ftext(title,6,-22,17,900,'#F5C84B','center',0,78);ftext(sub,6,6,13,800,'#F5C84B','center',0,78);text('1687',6,40,18,900,'#F5C84B','center');ctx.restore();}

@@ -30,7 +30,7 @@ function cart(x,y,w,h,col,label,a=1){if(a<=0.01)return;block(x,y,w,h,col,label,a
 // ---- intro ----
 function introView(tv,A){if(A<=0.01)return;ctx.save();ctx.globalAlpha*=A;
  if(tv<2.6){[1,2,3].forEach((n,i)=>{const t0=0.3+i*0.35;const p=popS(tv,t0);ctx.save();ctx.globalAlpha*=ph(tv,t0,t0+0.3);ctx.translate(-190+i*190,0);ctx.scale(p,p);ctx.fillStyle=[BL,GD,PK][i];ctx.shadowColor=ctx.fillStyle;ctx.shadowBlur=26;ctx.beginPath();ctx.arc(0,0,70,0,7);ctx.fill();ctx.shadowBlur=0;text(n+'',0,4,76,900,'#06141A');ctx.restore();});ctx.restore();return;}
- person(0,-20,'#2C5560',ph(tv,2.6,3.0));ctx.save();ctx.globalAlpha*=ph(tv,2.6,3.0);text('Isaac Newton',0,85,28,900,GD,'center',5);ctx.restore();
+ appleTree(-110,-30,1.0,ph(tv,2.6,3.0),tv,ph(tv,3.2,3.9));book(120,-20,'PRINCIPIA','Mathematica',1.0,ph(tv,2.8,3.2));ctx.save();ctx.globalAlpha*=ph(tv,2.6,3.0);text('Isaac Newton',0,95,28,900,GD,'center',5);ctx.restore();
  if(tv>=LS(1)){ctx.save();ctx.globalAlpha*=ph(tv,LS(1),LS(1)+0.3);chip(0,-170,'Principia, published 1687',GD,1,0,46,24);ctx.restore();}
  if(tv>=WT(1,2)){['Law 1','Law 2','Law 3'].forEach((s,i)=>{ctx.save();ctx.globalAlpha*=ph(tv,WT(1,2)+i*0.3,WT(1,2)+i*0.3+0.3);chip(-200+i*200,170,s,[BL,GD,PK][i],1,140,44,24);ctx.restore();});}
  ctx.restore();}
