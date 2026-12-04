@@ -1,0 +1,3 @@
+# chain.sh dir:name:o ...
+for j in "$@"; do d=${j%%:*}; r=${j#*:}; n=${r%%:*}; o=${r##*:}; L=$([ $o = l ] && echo landscape || echo vertical); O=$([ $o = l ] && echo rL || echo rP)
+python3 ps/render2.py $d/mm_$o $d/cut.m4a $d/out/MM_${n}_$L.mp4 > $d/$O.log 2>&1; done
