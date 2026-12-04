@@ -1,0 +1,60 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+html,body{margin:0;background:#06141A}
+.c{position:relative;overflow:hidden;font-family:Montserrat,Poppins,sans-serif;color:#fff;background:radial-gradient(ellipse at 50% 30%,#0E3B4A 0%,#082230 45%,#04121A 100%)}
+.P{width:1080px;height:1920px}.L{width:1920px;height:1080px}
+.abs{position:absolute}
+.brand{display:flex;align-items:center;font-weight:900;letter-spacing:.04em;color:#EFFFFA}
+.kick{font-weight:800;letter-spacing:.14em;color:#7DD3FC}
+.big{font-weight:900;line-height:.92;text-shadow:0 8px 34px rgba(0,0,0,.65)}
+.g{color:#4ADE80}.y{color:#F5C84B}.b{color:#7DD3FC}.pk{color:#F472B6}.pu{color:#C4A8FF}
+.pill{display:inline-block;font-weight:800;border-radius:999px;padding:.35em .9em;border:3px solid;background:rgba(6,20,26,.7)}
+.circ{display:flex;align-items:center;justify-content:center;border-radius:50%;font-weight:900;color:#06141A}
+.lab{font-weight:800;text-align:center;letter-spacing:.04em}
+</style></head><body>
+<div id="root" class="c"></div>
+<script src="cfg.js"></script><script>
+const Q=new URLSearchParams(location.search);const P=Q.get('o')==='L'?false:true;const S=Q.get('s')||'1';
+const root=document.getElementById('root');root.classList.add(P?'P':'L');
+const mark='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="100%" height="100%">'+CFG.mark+'</svg>';
+
+function chip(t,c,fs){return `<span class="pill" style="font-size:${fs}px;border-color:${c};color:${c};margin:8px">${t}</span>`;}
+const BC={A:'#FB923C',T:'#7DD3FC',G:'#4ADE80',C:'#C4A8FF',U:'#F472B6'};
+function helix(w,h){let s='';const n=20;for(let i=0;i<n;i++){const x=20+i*(w-40)/(n-1),g=i*0.62;const y1=h/2+Math.sin(g)*h*0.36,y2=h/2-Math.sin(g)*h*0.36;s+=`<line x1="${x}" y1="${y1}" x2="${x}" y2="${y2}" stroke="rgba(239,255,250,.35)" stroke-width="5"/><circle cx="${x}" cy="${y1}" r="12" fill="${Math.cos(g)>0?'#7DD3FC':'#2B6C86'}"/><circle cx="${x}" cy="${y2}" r="12" fill="${Math.cos(g)>0?'#2B6C86':'#7DD3FC'}"/>`;}return `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">${s}</svg>`;}
+function tiles(seq,s){return seq.split('').map((b,i)=>`<span style="display:inline-flex;align-items:center;justify-content:center;width:${s}px;height:${s}px;margin:0 ${s*0.07}px;border-radius:${s*0.22}px;border:4px solid ${BC[b]};background:${BC[b]}55;color:#EFFFFA;font-weight:900;font-size:${s*0.6}px;${i%3==2?'margin-right:'+s*0.4+'px':''}">${b}</span>`).join('');}
+function beads(s){const c=['#4ADE80','#F5C84B','#7DD3FC','#FB923C','#C4A8FF','#F472B6','#2DD4BF'];return c.map((k,i)=>`<span style="display:inline-block;width:${s}px;height:${s}px;border-radius:50%;background:${k};box-shadow:0 0 18px ${k};margin:0 ${s*0.12}px"></span>`).join('');}
+function flower(cx,cy,r,col){let p='';for(let i=0;i<5;i++){const g=i/5*Math.PI*2-Math.PI/2;p+=`<circle cx="${cx+Math.cos(g)*r*1.2}" cy="${cy+Math.sin(g)*r*1.2}" r="${r}" fill="${col}"/>`;}return p+`<circle cx="${cx}" cy="${cy}" r="${r*0.65}" fill="#F5C84B"/>`;}
+function al(x,y,ch,s){const d=ch===ch.toUpperCase();const c=d?'#B07CFF':'#A9C4CB';return `<rect x="${x-s/2}" y="${y-s/2}" width="${s}" height="${s}" rx="${s*0.22}" fill="${d?'rgba(176,124,255,.35)':'rgba(169,196,203,.25)'}" stroke="${c}" stroke-width="5"/><text x="${x}" y="${y+s*0.24}" text-anchor="middle" font-family="Montserrat" font-weight="900" font-size="${s*0.7}" fill="#EFFFFA">${ch}</text>`;}
+function punnett(w){const cs=200,o=110;let s=`<rect x="${o}" y="${o}" width="${cs*2}" height="${cs*2}" rx="22" fill="rgba(6,20,26,.6)" stroke="#F5C84B" stroke-width="8"/><line x1="${o+cs}" y1="${o}" x2="${o+cs}" y2="${o+cs*2}" stroke="#F5C84B" stroke-width="8"/><line x1="${o}" y1="${o+cs}" x2="${o+cs*2}" y2="${o+cs}" stroke="#F5C84B" stroke-width="8"/>`;
+ ['A','a'].forEach((c,i)=>{s+=al(o+cs*(i+0.5),o-52,c,70)+al(o-52,o+cs*(i+0.5),c,70);});
+ ['AA','Aa','Aa','aa'].forEach((g,i)=>{const x=o+cs*((i&1)+0.5),y=o+cs*((i>>1)+0.5);s+=al(x-34,y-44,g[0],58)+al(x+34,y-44,g[1],58)+flower(x,y+50,20,g==='aa'?'#F3F4F6':'#B07CFF');});
+ return `<svg width="${w}" height="${w}" viewBox="0 0 ${o+cs*2+20} ${o+cs*2+20}">${s}</svg>`;}
+const D={'1':{kick:'GENETICS &middot; PART 1',title:'DNA TO<br>PROTEIN',sub:'Transcription + translation<br><span class="y">in 3 steps</span>',p1:['Codons + tRNA','#4ADE80'],p2:['2.5-minute song','#F5C84B']},
+ '2':{kick:'GENETICS &middot; PART 2',title:'PUNNETT<br>SQUARES',sub:'Mendel\'s laws: <span class="y">3:1</span><br>and <span class="y">9:3:3:1</span>',p1:['Alleles + test cross','#4ADE80'],p2:['2-minute song','#F5C84B']}}[S];
+let h='';
+if(P){
+ h+=`<div class="abs brand" style="left:140px;top:104px;font-size:44px"><div style="width:90px;height:90px;margin-right:18px">${mark}</div>MOLECULAR MELODIES</div>`;
+ h+=`<div class="abs kick" style="left:0;width:1080px;text-align:center;top:292px;font-size:36px">${D.kick}</div>`;
+ h+=`<div class="abs big g" style="left:0;width:1080px;text-align:center;top:350px;font-size:150px">${D.title}</div>`;
+ h+=`<div class="abs" style="left:0;width:1080px;text-align:center;top:650px;font-size:50px;line-height:1.12;font-weight:900;color:#EFFFFA;text-shadow:0 4px 20px rgba(0,0,0,.6)">${D.sub}</div>`;
+ if(S==='1'){h+=`<div class="abs" style="left:90px;top:840px">${helix(900,250)}</div>`;
+  h+=`<div class="abs" style="left:0;width:1080px;text-align:center;top:1130px">${tiles('AUGGCUUUC',74)}</div>`;
+  h+=`<div class="abs" style="left:0;width:1080px;text-align:center;top:1260px">${beads(62)}</div>`;
+  h+=`<div class="abs" style="left:0;width:1080px;text-align:center;top:1380px;font-size:46px;font-weight:900">${chip('DNA','#7DD3FC',46)}<span style="color:#EFFFFA">→</span>${chip('mRNA','#FB923C',46)}<span style="color:#EFFFFA">→</span>${chip('protein','#4ADE80',46)}</div>`;}
+ else{h+=`<div class="abs" style="left:250px;top:830px">${punnett(580)}</div>`;
+  h+=`<div class="abs" style="left:0;width:1080px;text-align:center;top:1440px;font-size:46px;font-weight:900">${chip('3 : 1','#C4A8FF',46)}${chip('1 : 2 : 1','#2DD4BF',46)}${chip('9 : 3 : 3 : 1','#F5C84B',46)}</div>`;}
+ h+=`<div class="abs" style="left:0;width:1080px;text-align:center;top:1640px"><span class="pill" style="font-size:40px;border-color:${D.p1[1]};color:${D.p1[1]}">${D.p1[0]}</span> <span class="pill" style="font-size:40px;border-color:${D.p2[1]};color:${D.p2[1]};margin-left:14px">${D.p2[0]}</span></div>`;
+}else{
+ h+=`<div class="abs brand" style="left:70px;top:56px;font-size:36px"><div style="width:76px;height:76px;margin-right:16px">${mark}</div>MOLECULAR MELODIES</div>`;
+ h+=`<div class="abs kick" style="left:74px;top:210px;font-size:34px">${D.kick}</div>`;
+ h+=`<div class="abs big g" style="left:66px;top:262px;font-size:136px">${D.title}</div>`;
+ h+=`<div class="abs" style="left:74px;top:560px;font-size:54px;font-weight:900;color:#EFFFFA;line-height:1.15;text-shadow:0 4px 20px rgba(0,0,0,.6)">${D.sub}</div>`;
+ h+=`<div class="abs" style="left:74px;top:790px"><span class="pill" style="font-size:44px;border-color:${D.p1[1]};color:${D.p1[1]}">${D.p1[0]}</span> <span class="pill" style="font-size:44px;border-color:${D.p2[1]};color:${D.p2[1]};margin-left:12px">${D.p2[0]}</span></div>`;
+ if(S==='1'){h+=`<div class="abs" style="left:1010px;top:150px">${helix(820,250)}</div>`;
+  h+=`<div class="abs" style="left:980px;width:880px;text-align:center;top:450px">${tiles('AUGGCUUUC',70)}</div>`;
+  h+=`<div class="abs" style="left:980px;width:880px;text-align:center;top:580px">${beads(58)}</div>`;
+  h+=`<div class="abs" style="left:980px;top:870px;font-size:44px;font-weight:900;width:880px;text-align:center">${chip('DNA','#7DD3FC',48)}<span style="color:#EFFFFA">→</span>${chip('mRNA','#FB923C',48)}<span style="color:#EFFFFA">→</span>${chip('protein','#4ADE80',48)}</div>`;}
+ else{h+=`<div class="abs" style="left:1150px;top:90px">${punnett(640)}</div>`;
+  h+=`<div class="abs" style="left:980px;top:840px;font-size:44px;font-weight:900;width:880px;text-align:center">${chip('3 : 1','#C4A8FF',44)}${chip('1 : 2 : 1','#2DD4BF',44)}${chip('9 : 3 : 3 : 1','#F5C84B',44)}</div>`;}
+}
+root.innerHTML=h;
+</script></body></html>
