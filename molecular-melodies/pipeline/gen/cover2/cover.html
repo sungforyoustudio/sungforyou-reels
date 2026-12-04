@@ -40,27 +40,40 @@ function phbar(w){const cw=w/15;let s='';for(let v=0;v<15;v++){s+=`<rect x="${v*
  s+=`<text x="${cw*2}" y="${cw*1.9}" text-anchor="middle" font-family="Montserrat" font-weight="900" font-size="${cw*0.42}" fill="#F87171">ACID</text><text x="${cw*7.5}" y="${cw*1.9}" text-anchor="middle" font-family="Montserrat" font-weight="900" font-size="${cw*0.42}" fill="#4ADE80">NEUTRAL</text><text x="${cw*13}" y="${cw*1.9}" text-anchor="middle" font-family="Montserrat" font-weight="900" font-size="${cw*0.42}" fill="#C4A8FF">BASE</text>`;
  return `<svg width="${w}" height="${cw*2.1}" viewBox="0 0 ${w} ${cw*2.1}">${s}</svg>`;}
 
+
+function etcArt(w){const h=w*0.56,my=h*0.5;let s=`<rect x="0" y="0" width="${w}" height="${my-18}" rx="26" fill="#0E3B44"/><rect x="0" y="${my+18}" width="${w}" height="${h-my-18}" rx="26" fill="#0B2A57"/>`;
+ for(let x=10;x<w;x+=18)s+=`<circle cx="${x}" cy="${my-10}" r="7" fill="#E9C46A"/><circle cx="${x}" cy="${my+10}" r="7" fill="#E9C46A"/>`;
+ const C=[['I','#4F8EDC',0.10,90,120],['II','#F2A33A',0.28,70,80],['III','#9B5DE5',0.47,100,110],['IV','#2BB673',0.66,80,100]];
+ C.forEach(([l,c,fx,cw,ch])=>{const x=w*fx;s+=`<rect x="${x}" y="${my-ch/2}" width="${cw}" height="${ch}" rx="22" fill="${c}" stroke="#0a1f24" stroke-width="4"/><text x="${x+cw/2}" y="${my+14}" text-anchor="middle" font-family="Montserrat" font-weight="900" font-size="40" fill="#fff">${l}</text>`;});
+ const ax=w*0.86;s+=`<rect x="${ax}" y="${my-70}" width="60" height="90" rx="14" fill="#E0559A" stroke="#0a1f24" stroke-width="4"/><circle cx="${ax+30}" cy="${my+70}" r="52" fill="#3E7BD6" stroke="#0a1f24" stroke-width="4"/><text x="${ax+30}" y="${my+84}" text-anchor="middle" font-family="Montserrat" font-weight="900" font-size="34" fill="#fff">ATP</text>`;
+ for(let i=0;i<22;i++){const x=24+((i*97)%(w-60)),y=22+((i*53)%Math.max(20,my-150));s+=`<circle cx="${x}" cy="${y}" r="11" fill="#F87171"/><text x="${x}" y="${y+5}" text-anchor="middle" font-family="Montserrat" font-weight="900" font-size="12" fill="#06141A">H+</text>`;}
+ s+=`<path d="M${w*0.14},${h-26} C${w*0.35},${h-50} ${w*0.6},${h-50} ${w*0.72},${h-26}" stroke="#FDE68A" stroke-width="6" fill="none" stroke-dasharray="14 10"/><text x="${w*0.43}" y="${h-56}" text-anchor="middle" font-family="Montserrat" font-weight="900" font-size="30" fill="#FDE68A">e&#8315; flow</text>`;
+ return `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">${s}</svg>`;}
+
 const D={'evo':{kick:'EVOLUTION SONG &middot; PART 1',title:'NATURAL<br>SELECTION',sub:'4 conditions,<br><span class="y">1 big idea</span>',p1:['Fitness = offspring','#4ADE80'],p2:['2.5-minute song','#F5C84B']},
  'newt':{kick:'PHYSICS SONG &middot; PART 1',title:'NEWTON\'S<br>LAWS',sub:'Inertia, <span class="y">F = ma</span>,<br>action and reaction',p1:['3 laws of motion','#4ADE80'],p2:['2-minute song','#F5C84B']},
+ 'etc':{kick:'CELLULAR ENERGY &middot; BONUS',title:'ELECTRON<br>TRANSPORT<br>CHAIN',tp:118,sp:740,tl:96,tlt:250,slt:590,sub:'How your cells<br>make <span class="y">ATP</span>',p1:['Complexes I to IV','#4ADE80'],p2:['ATP synthase','#F5C84B']},
  'acid':{kick:'CHEMISTRY ESSENTIALS &middot; PART 1',title:'ACIDS +<br>BASES',sub:'The <span class="y">pH scale</span>,<br>0 to 14',p1:['H+ donors + acceptors','#4ADE80'],p2:['2.5-minute song','#F5C84B']}}[S];
 let h='';
 if(P){
  h+=`<div class="abs brand" style="left:140px;top:104px;font-size:44px"><div style="width:90px;height:90px;margin-right:18px">${mark}</div>MOLECULAR MELODIES</div>`;
  h+=`<div class="abs kick" style="left:0;width:1080px;text-align:center;top:292px;font-size:36px">${D.kick}</div>`;
- h+=`<div class="abs big g" style="left:0;width:1080px;text-align:center;top:350px;font-size:150px">${D.title}</div>`;
- h+=`<div class="abs" style="left:0;width:1080px;text-align:center;top:650px;font-size:50px;line-height:1.12;font-weight:900;color:#EFFFFA;text-shadow:0 4px 20px rgba(0,0,0,.6)">${D.sub}</div>`;
+ h+=`<div class="abs big g" style="left:0;width:1080px;text-align:center;top:350px;font-size:${D.tp||150}px">${D.title}</div>`;
+ h+=`<div class="abs" style="left:0;width:1080px;text-align:center;top:${D.sp||650}px;font-size:50px;line-height:1.12;font-weight:900;color:#EFFFFA;text-shadow:0 4px 20px rgba(0,0,0,.6)">${D.sub}</div>`;
  if(S==='evo'){h+=`<div class="abs" style="left:110px;top:840px">${beetles(860,520,11)}</div>`;h+=`<div class="abs" style="left:0;width:1080px;text-align:center;top:1420px;font-size:46px;font-weight:900">${chip('Variation','#7DD3FC',44)}${chip('Inheritance','#C4A8FF',44)}${chip('Selection','#F5C84B',44)}</div>`;}
  else if(S==='newt'){h+=`<div class="abs" style="left:0;width:1080px;text-align:center;top:880px">${laws(210)}</div>`;h+=`<div class="abs big y" style="left:0;width:1080px;text-align:center;top:1280px;font-size:120px">F = m &times; a</div>`;}
+ else if(S==='etc'){h+=`<div class="abs" style="left:90px;top:900px">${etcArt(900)}</div>`;}
  else{h+=`<div class="abs" style="left:90px;top:900px">${phbar(900)}</div>`;h+=`<div class="abs" style="left:0;width:1080px;text-align:center;top:1240px;font-size:46px;font-weight:900">${chip('H+ donor = acid','#F87171',44)}${chip('H+ acceptor = base','#C4A8FF',44)}</div>`;}
  h+=`<div class="abs" style="left:0;width:1080px;text-align:center;top:1640px"><span class="pill" style="font-size:40px;border-color:${D.p1[1]};color:${D.p1[1]}">${D.p1[0]}</span> <span class="pill" style="font-size:40px;border-color:${D.p2[1]};color:${D.p2[1]};margin-left:14px">${D.p2[0]}</span></div>`;
 }else{
  h+=`<div class="abs brand" style="left:70px;top:56px;font-size:36px"><div style="width:76px;height:76px;margin-right:16px">${mark}</div>MOLECULAR MELODIES</div>`;
  h+=`<div class="abs kick" style="left:74px;top:210px;font-size:34px">${D.kick}</div>`;
- h+=`<div class="abs big g" style="left:66px;top:262px;font-size:136px">${D.title}</div>`;
- h+=`<div class="abs" style="left:74px;top:560px;font-size:54px;font-weight:900;color:#EFFFFA;line-height:1.15;text-shadow:0 4px 20px rgba(0,0,0,.6)">${D.sub}</div>`;
+ h+=`<div class="abs big g" style="left:66px;top:${D.tlt||262}px;font-size:${D.tl||136}px">${D.title}</div>`;
+ h+=`<div class="abs" style="left:74px;top:${D.slt||560}px;font-size:54px;font-weight:900;color:#EFFFFA;line-height:1.15;text-shadow:0 4px 20px rgba(0,0,0,.6)">${D.sub}</div>`;
  h+=`<div class="abs" style="left:74px;top:790px"><span class="pill" style="font-size:44px;border-color:${D.p1[1]};color:${D.p1[1]}">${D.p1[0]}</span> <span class="pill" style="font-size:44px;border-color:${D.p2[1]};color:${D.p2[1]};margin-left:12px">${D.p2[0]}</span></div>`;
  if(S==='evo'){h+=`<div class="abs" style="left:1040px;top:180px">${beetles(800,500,11)}</div>`;}
  else if(S==='newt'){h+=`<div class="abs" style="left:1000px;width:880px;text-align:center;top:170px">${laws(200)}</div>`;h+=`<div class="abs big y" style="left:1000px;width:880px;text-align:center;top:620px;font-size:116px">F = m &times; a</div>`;}
+ else if(S==='etc'){h+=`<div class="abs" style="left:1000px;top:250px">${etcArt(860)}</div>`;}
  else{h+=`<div class="abs" style="left:1000px;top:300px">${phbar(860)}</div>`;h+=`<div class="abs" style="left:1000px;top:560px;font-size:44px;font-weight:900;width:860px;text-align:center">${chip('acid: gives H+','#F87171',42)}${chip('base: takes H+','#C4A8FF',42)}</div>`;}
 }
 root.innerHTML=h;

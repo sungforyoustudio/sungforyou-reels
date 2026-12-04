@@ -1,7 +1,7 @@
 import asyncio
 from playwright.async_api import async_playwright
 from PIL import Image
-J=[('evo','MM_Evolution_Part1'),('newt','MM_Physics_Part1'),('acid','MM_Chemistry_Essentials_Part1')]
+J=[('etc','MM_ElectronTransportChain')]
 async def main():
     async with async_playwright() as p:
         b=await p.chromium.launch()
